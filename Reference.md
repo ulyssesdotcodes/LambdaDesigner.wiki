@@ -1,3 +1,186 @@
+## CHOPS
+
+These map directly to the TouchDesigner operator of the same name.
+
+The `(CHOP -> CHOP)` argument is there to apply parameters using lenses. Any operator with a `'` at the end also has a version without the `'` where the first argument is `id`. For example, `audioFileIn = audioFileIn' id`. 
+
+Most are pretty self-explanatory. Where it isn't, notes have been added.
+
+
+
+```
+analyze :: Tree Int -> Tree CHOP -> Tree CHOP
+```
+
+[Analyze CHOP](http://www.derivative.ca/wiki099/index.php?title=Analyze_CHOP). First argument is the function index.
+
+```
+audioDevOut' :: (CHOP -> CHOP) -> Tree CHOP -> Tree CHOP
+```
+Parameters: `audioDevOutVolume :: Maybe (Tree Float)`
+
+```
+audioFileIn' :: (CHOP -> CHOP) -> Tree ByteString -> Tree CHOP
+```
+
+Parameters: `audioFileInVolume :: Maybe (Tree Float)`
+          , `audioFileInPlayMode :: Maybe (Tree Int)`
+          , `audioFileInIndex :: Maybe (Tree Int)`
+          , `audioFileRepeat :: Maybe (Tree Int)`
+
+First argument is the file name.
+
+```
+audioMovie :: Tree TOP -> Tree CHOP
+```
+
+First argument is the movie TOP.
+
+```
+audioIn :: Tree CHOP
+```
+
+```
+lowPass :: Tree CHOP -> Tree CHOP
+highPass :: Tree CHOP -> Tree CHOP
+bandPass :: Tree Float -> Tree CHOP -> Tree CHOP
+```
+
+AudioFilter passes. For `bandPass` the first argument maps to the filter cutoff.
+
+```
+audioSpectrum :: Tree CHOP -> Tree CHOP
+```
+
+```
+constC :: [Tree Float] -> Tree CHOP
+```
+
+Create a CHOP from a list of input channels.
+
+```
+count' :: (CHOP -> CHOP) -> Tree CHOP -> Tree CHOP
+```
+Parameters: `countReset :: Maybe (Tree CHOP)`
+          , `countThresh :: Maybe (Tree Float)`
+          , `countLimType :: Maybe (Tree Int)`
+          , `countLimMin :: Maybe (Tree Float)`
+          , `countLimMax :: Maybe (Tree Float)`
+          , `countResetCondition :: Maybe (Tree Int)`
+
+```
+delay :: Tree Int -> Tree CHOP -> Tree CHOP
+```
+
+Paramters: `delayFrames :: Tree Int`
+
+```
+feedbackC :: Tree CHOP -> (Tree CHOP -> Tree CHOP) -> (Tree CHOP -> Tree CHOP) -> Tree CHOP
+```
+
+Feedback CHOP. The first argument is the initial conditions. The second argument is the CHOP chain between the initial conditions and the output. The third argument is the CHOP chain between the output and the source input.
+
+```
+fan' :: (CHOP -> CHOP) -> Tree CHOP -> Tree CHOP
+```
+
+Paramaters: `fanOp :: Maybe (Tree Int)`
+          , `fanOffNeg :: Maybe (Tree Bool)`
+
+```
+hold' :: (CHOP -> CHOP) -> Tree CHOP -> Tree CHOP -> Tree CHOP
+```
+
+The first argument is the source. The second is the trigger.
+
+```
+lag :: Tree Float -> Tree Float -> Tree CHOP -> Tree CHOP
+```
+
+First argument is the rising delay, second is the falling delay.
+
+Parameters:
+`logicPreop :: Maybe (Tree Int)` 
+`logicConvert :: Maybe (Tree Int)`
+
+```
+logic' :: (CHOP -> CHOP) -> [Tree CHOP] -> Tree CHOP
+```
+
+```
+math' :: (CHOP -> CHOP) -> [Tree CHOP] -> Tree CHOP
+```
+
+```
+mergeC' :: (CHOP -> CHOP) -> [Tree CHOP] -> Tree CHOP
+```
+
+```
+mchan :: String -> Tree Float
+```
+
+A channel by name from the Midi input.
+
+```
+noiseC' :: (CHOP -> CHOP) -> Tree CHOP
+```
+
+```
+nullC' :: (CHOP -> CHOP) -> Tree CHOP -> Tree CHOP
+```
+
+```
+oscin :: Int -> Tree CHOP
+```
+
+The first argument is the Osc input port.
+
+```
+opsadd :: CHOP -> CHOP
+opaddf :: Float -> CHOP -> CHOP
+opmultf :: Float -> CHOP -> CHOP
+
+```
+
+Shorthand for performing mathematical operations on CHOPs.
+
+```
+sopToC :: Tree SOP -> Tree CHOP
+```
+
+```
+selectC :: Tree CHOP -> Tree CHOP
+```
+
+```
+switchC :: Tree Int -> [Tree CHOP] -> Tree CHOP
+```
+
+First argument is the index.
+
+```
+data TimerSegment = TimerSegment { segDelay :: Float
+                                 , segLength :: Float
+                                 }
+
+timerSeg' :: (CHOP -> CHOP) -> [TimerSegment] -> Tree CHOP
+```
+
+Segment timer.
+
+```
+timerF' :: (CHOP -> CHOP) -> Tree Int -> Tree CHOP
+```
+
+Frame timer
+
+```
+timerS' :: (CHOP -> CHOP) -> Tree Float -> Tree CHOP
+```
+
+Seconds timer.
+
+
 ## Utility functions
 
 ### float
