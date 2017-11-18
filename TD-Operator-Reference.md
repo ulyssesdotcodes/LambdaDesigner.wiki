@@ -240,3 +240,76 @@ textD' :: (DAT -> DAT) -> String -> Tree DAT
 
 Parameters: `textBlob :: Maybe BS.ByteString`, `textFile :: Maybe (Tree BS.ByteString)`, `datVars :: [(ByteString, Tree ByteString)]`
 
+
+## MATs
+
+```
+constM' :: (MAT -> MAT) -> Tree MAT
+```
+
+Parameters: `constColor :: Vec3`, `constAlpha :: Maybe (Tree Float)`, `constMatMap :: Maybe (Tree TOP)`
+
+```
+topM :: Tree TOP -> Tree MAT
+```
+
+Turn a TOP into a MAT.
+
+## SOPs
+
+```
+chopToS' :: (SOP -> SOP) -> Tree CHOP -> Maybe (Tree SOP) -> Tree SOP
+```
+
+Parameters: `chopToSopChop :: Tree CHOP`, `chopToSopAttrScope :: Maybe (Tree BS.ByteString)`, `chopToSResample :: Maybe (Tree Bool)`
+
+Turns a CHOP into a SOP with a possible additional SOP as input.
+
+```
+circleS' :: (SOP -> SOP) -> Tree SOP
+```
+
+Parameters: `circType :: Maybe (Tree Int)`, `circArc :: Maybe (Tree Int)`
+
+```
+lineS :: Tree SOP
+```
+
+```
+mergeS :: [Tree SOP] -> Tree SOP
+```
+
+```
+metaball' :: (SOP -> SOP) -> Tree SOP
+```
+
+Paramters: `metaballRadius :: Vec3`, `metaballCenter :: Vec3`
+
+```
+noiseS' :: (SOP -> SOP) -> Tree SOP -> Tree SOP
+```
+
+Parameters: `noiseSTranslate :: Vec3`
+
+```
+sphere' :: (SOP -> SOP) -> Tree SOP
+```
+
+Parameters: `sphereType :: Maybe (Tree Int)`
+
+
+```
+sweep :: Tree SOP -> Tree SOP -> Tree SOP
+```
+```
+outS :: Tree SOP -> Tree SOP
+```
+```
+transformS' :: (SOP -> SOP) -> Tree SOP -> Tree SOP
+```
+
+Parameters: `transformSUniformScale :: Maybe (Tree Float)`
+
+```
+scaleS :: Tree Float -> Tree SOP -> Tree SOP
+```
