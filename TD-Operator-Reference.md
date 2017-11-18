@@ -11,7 +11,7 @@ Most are pretty self-explanatory. Where it isn't, notes have been added.
 analyze :: Tree Int -> Tree CHOP -> Tree CHOP
 ```
 
-[Analyze CHOP](http://www.derivative.ca/wiki099/index.php?title=Analyze_CHOP). First argument is the function index.
+First argument is the function index.
 
 ```
 audioDevOut' :: (CHOP -> CHOP) -> Tree CHOP -> Tree CHOP
