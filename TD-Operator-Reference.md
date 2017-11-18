@@ -474,3 +474,38 @@ vidIn :: Tree TOP
 ```
 
 Get the input from a video device. This creates a TOP at the project root and you can choose input in TD.
+
+## COMPs
+
+Common parameters: `baseParams :: [(ByteString, Tree ByteString)]`, `externalTox :: Maybe (Tree ByteString)`
+
+```
+geo' :: (Geo -> Geo) -> Tree SOP -> Tree Geo
+```
+
+Parameters: `geoTranslate :: Vec3`, `geoScale :: Vec3`, `geoMat :: Maybe (Tree MAT)`, `geoUniformScale :: Maybe (Tree Float)`
+
+Create a geometry from the given SOP.
+
+```
+cam' :: (Camera -> Camera) -> Tree Camera
+```
+
+Parameters: `camTranslate :: Vec3`
+
+
+```
+light :: Tree Light
+```
+
+```
+base :: (Baseable a, Baseable b) => (Tree a -> Tree b) -> Tree a -> Tree b
+```
+
+Create a custom COMP from the `(Tree a -> Tree b)` network. 
+
+```
+tox :: (Op a, Op b) => String -> [(ByteString, Tree ByteString)] -> Maybe (Tree a) -> Tree b
+```
+
+Load the specified .tox file with the specified parameters and an optional input.
