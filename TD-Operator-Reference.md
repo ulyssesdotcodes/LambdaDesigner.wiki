@@ -313,3 +313,164 @@ Parameters: `transformSUniformScale :: Maybe (Tree Float)`
 ```
 scaleS :: Tree Float -> Tree SOP -> Tree SOP
 ```
+
+## TOPs
+
+Common parameters: `topPasses :: Maybe (Tree Int)`, `topResolution :: IVec2`, `pixelFormat :: Maybe (Tree Int)`
+ 
+```
+blur' :: (TOP -> TOP) -> Tree Float -> Tree TOP -> Tree TOP
+```
+
+Blurs the TOP by the first argument.
+
+```
+chopToT :: Tree CHOP -> Tree TOP
+```
+
+```
+circleT = circleT' id
+```
+
+```
+compT' :: (TOP -> TOP) -> Int -> [Tree TOP] -> Tree TOP
+```
+
+Combines all the TOPs using the operand of the first argument.
+
+```
+crop' :: (TOP -> TOP) -> Tree TOP -> Tree TOP
+```
+Parameters: `cropLeft :: Maybe (Tree Float)`, `cropRight :: Maybe (Tree Float)`, `cropTop :: Maybe (Tree Float)`, `cropBottom :: Maybe (Tree Float)`
+
+```
+displace :: Tree TOP -> Tree TOP -> Tree TOP
+```
+
+```
+edges' :: (TOP -> TOP) -> Tree TOP -> Tree TOP
+```
+
+
+```
+feedbackT :: Tree TOP -> (Tree TOP -> Tree TOP) -> (Tree TOP -> Tree TOP) -> Tree TOP
+```
+
+First argument is the source, second is the chain between the source and the feedback TOP, third is the loop between the feedback TOP out and the feedback TOP selector.
+
+```
+flipT' :: (TOP -> TOP) -> Tree TOP -> Tree TOP
+```
+
+Parameters: `flipx :: Maybe (Tree Bool)`, `flipy :: Maybe (Tree Bool)`, `flipFlop :: Maybe (Tree Int)`
+
+```
+glslT' :: (TOP -> TOP) -> String -> [Tree TOP] -> Tree TOP
+```
+
+Parameters: `glslTDat :: Tree DAT`, `glslTUniforms :: [(String, Vec4)]`
+
+Loads the specified glsl file with the given TOP inputs.
+
+```
+glslTP' :: (TOP -> TOP) -> String -> [(String, Vec4)] -> [Tree TOP] -> Tree TOP
+```
+
+Parameters: `glslTDat :: Tree DAT`, `glslTUniforms :: [(String, Vec4)]`
+
+Loads the specified glsl file with the given uniforms and TOP inputs.
+
+
+```
+hsvT' :: (TOP -> TOP) -> Tree TOP -> Tree TOP
+```
+
+Parameters: `hsvAdjSatMult :: Maybe (Tree Float)`, `hsvAdjValMult :: Maybe (Tree Float)`, `hsvAdjHueOffset :: Maybe (Tree Float)`
+
+```
+levelT' :: (TOP -> TOP) -> Tree TOP -> Tree TOP
+```
+
+Parameters: `levelOpacity :: Maybe (Tree Float)`, `levelBrightness :: Maybe (Tree Float)`
+
+```
+movieFileIn' :: (TOP -> TOP) -> Tree ByteString -> Tree TOP
+```
+
+Parameters: `movieFileInFile :: Tree BS.ByteString`, `moviePlayMode :: Maybe (Tree Int)`, `movieIndex :: Maybe (Tree Int)`
+
+Load the specified movie file.
+
+
+```
+noiseT' :: (TOP -> TOP) -> Tree TOP
+```
+
+Parameters: `noiseTMonochrome :: Maybe (Tree Bool)`, `noiseTResolution :: IVec2`, `noiseTTranslate :: Vec3`
+
+
+```
+nullT :: Tree TOP -> Tree TOP
+```
+
+
+
+```
+outT :: Tree TOP -> Tree TOP
+```
+
+```
+ramp' :: (TOP -> TOP) -> Tree DAT -> Tree TOP
+```
+
+Parameters: `rampType :: Maybe (Tree Int)`, `rampPhase :: Maybe (Tree Float)`, `rampValues :: Tree DAT`
+
+```
+rampC' :: (TOP -> TOP) -> [(Float, Float, Float, Float, Float)] -> Tree TOP
+```
+
+Parameters: `rampType :: Maybe (Tree Int)`, `rampPhase :: Maybe (Tree Float)`, `rampValues :: Tree DAT`
+
+Ramp evenly between a list of colors.
+
+```
+rectangle' :: (TOP -> TOP) -> Vec2 -> Tree TOP
+```
+
+Parameters: `rectangleSize :: Vec2`, `rectangleCenter :: Vec2`, `rectangleColor :: Vec3`, `rectangleBorderColor :: Vec3`, `rectangleBorderWidth :: Maybe (Tree Float)`
+
+```
+render' :: (TOP -> TOP) -> Tree Geo -> Tree Camera -> Tree TOP
+```
+
+Render a Geometry and Camera.
+
+```
+selectT :: Tree TOP -> Tree TOP
+```
+
+```
+switchT' :: (TOP -> TOP) -> Tree Float -> [Tree TOP] -> Tree TOP
+```
+
+Parameters: `switchTIndex :: Tree Float`, `switchTBlend :: Maybe (Tree Bool)`
+
+Switch between TOPs based on the first argument.
+
+```
+textT' :: (TOP -> TOP) -> Tree ByteString -> Tree TOP
+```
+
+Parameters: `textText :: Tree ByteString`, `textColor :: Vec3`
+
+```
+transformT' :: (TOP -> TOP) -> Tree TOP -> Tree TOP
+```
+
+Parameters: `transformTranslate :: Vec2`, `transformExtend :: Maybe (Tree Int)`, `transformScale :: Vec2`, `transformRotate :: Maybe (Tree Float)`
+
+```
+vidIn :: Tree TOP
+```
+
+Get the input from a video device. This creates a TOP at the project root and you can choose input in TD.
