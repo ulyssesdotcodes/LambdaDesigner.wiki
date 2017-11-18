@@ -1,4 +1,5 @@
-### Utility functions
+
+## Utility functions
 
 #### float
 
@@ -62,7 +63,7 @@ Same as `scycle` but cycling in a sin pattern.
 
 
 
-### Mathematical operators
+## Mathematical operators
 
 > Note: These might cause an error in python if you try to multiply expressions that can't be multiplied together.
 
@@ -131,7 +132,7 @@ pyMathOp :: (Num n) => String -> Tree n -> Tree n
 
 Use Python's `math` library
 
-### TouchDesigner generated variables
+## TouchDesigner generated variables
 
 #### seconds
 ```
@@ -147,7 +148,7 @@ frames :: Tree Int
 
 The number of frames since starting TD.
 
-### Chop operations
+## Chop operations
 
 #### chopChan
 ```
@@ -170,7 +171,7 @@ chopChanName :: String -> Tree CHOP -> Tree Float
 
 Take the specified channel by name of a CHOP operator as a python expression.
 
-### DAT operations
+## DAT operations
 
 #### numRows
 ```
@@ -179,7 +180,7 @@ numRows :: Tree DAT -> Tree Int
 
 Get the number of rows of a table DAT as a python expression.
 
-### Vector operations
+## Vector operations
 
 #### emptyV[X]
 
@@ -255,7 +256,7 @@ iv2 :: (Int, Int) -> IVec2
 ```
 Create an integer vec2.
 
-### Casting
+## Casting
 
 #### casti
 ```
@@ -276,7 +277,7 @@ Cast to a float.
 caststr :: (Show a) => Tree a -> Tree ByteString
 ```
 
-### Node Graph
+## Miscellaneous
 ```
 fix :: (Op a) => BS.ByteString -> Tree a -> Tree a
 ```
